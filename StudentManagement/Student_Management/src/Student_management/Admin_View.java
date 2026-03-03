@@ -72,6 +72,7 @@ public class Admin_View
 						PreparedStatement ps=con.prepareStatement("update student_management set name=? where Sid=? ");
 						ps.setString(1, n);
 						ps.setInt(2, s);
+						ps.executeUpdate();
 						System.out.println("updated succesfully");
 						break;
 					}
@@ -83,6 +84,7 @@ public class Admin_View
 						PreparedStatement ps=con.prepareStatement("update student_management set address=? where name=? ");
 						ps.setString(1, n);
 						ps.setString(2, s);
+						ps.executeUpdate();
 						System.out.println("updated succesfully");
 						break;
 					}
@@ -94,6 +96,7 @@ public class Admin_View
 						PreparedStatement ps=con.prepareStatement("update student_management set contact=? where name=? ");
 						ps.setLong(1, s);
 						ps.setString(2, n);
+						ps.executeUpdate();
 						System.out.println("updated succesfully");
 						break;
 					}
@@ -105,6 +108,7 @@ public class Admin_View
 						PreparedStatement ps=con.prepareStatement("update student_management set email=? where name=? ");
 						ps.setString(1, s);
 						ps.setString(2, n);
+						ps.executeUpdate();
 						System.out.println("updated succesfully");
 						break;
 					}
@@ -116,6 +120,7 @@ public class Admin_View
 						PreparedStatement ps=con.prepareStatement("update student_management set password=? where name=? ");
 						ps.setString(1, s);
 						ps.setString(2, n);
+						ps.executeUpdate();
 						System.out.println("updated succesfully");
 						break;
 					}
@@ -127,6 +132,7 @@ public class Admin_View
 						PreparedStatement ps=con.prepareStatement("update student_management set marks=? where name=? ");
 						ps.setDouble(1, s);
 						ps.setString(2, n);
+						ps.executeUpdate();
 						System.out.println("updated succesfully");
 						break;
 					}
@@ -140,9 +146,9 @@ public class Admin_View
 				break;
 			}
 			case 4:{
+				System.out.println("................................");
 				System.out.println("delete");
 				System.out.println("enter student name to delete");
-				System.out.println("................................");
 				String s=sc.next();
 				PreparedStatement ps=con.prepareStatement("delete  from student_management where name=?");
 				ps.setString(1, s);
