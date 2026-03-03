@@ -96,14 +96,28 @@ public class Student_Management
 					
 					case 1:{
 						System.out.println("Enter your Email");
-						String s=sc.nextLine();
+						String s=sc.next();
 						System.out.println("Enter Your Password");
 						String pass=sc.next();
 						try {
-							Class.forName("com.");
-						} catch (ClassNotFoundException e) {
-							// TODO Auto-generated catch block
-							e.printStackTrace();
+							Class.forName("com.mysql.cj.jdbc.Driver");
+							Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/student_management?user=root && password=root");
+							PreparedStatement ps=con.prepareStatement("select * from student_management where email=? and password=?");
+							ps.setString(1,s);
+							ps.setString(2, pass);
+							ResultSet rs=ps.executeQuery();
+							if(rs.next())
+							{
+								System.out.println("WELCOME USER....");
+								Student_view.student_view();
+							}
+							else
+							{
+								System.out.println("In-valid email and password");
+							}
+						}
+						catch(ClassNotFoundException | SQLException e) {
+							
 						}
 						break;
 					}
